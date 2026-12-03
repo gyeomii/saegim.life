@@ -7,6 +7,7 @@
 - 첫 화면: 아래 독에서 프로젝트를 고르면 그 프로젝트의 창이 열림 (스크립트가 꺼져 있으면 일곱 개가 차례로 놓임)
 - 프로젝트 일곱 개: CodeMetro, BlogAutoMate, 로뎀 POS, career, 암송왕 퀴즈, 출석 관리, 모든성도
 - 블로그, 노션(이력서, 포트폴리오 상세), GitHub 연결
+- 기관사 챗봇(`index.html` 오른쪽 아래): career 서버의 `POST /api/portfolio/chat`이 개인 프로젝트 자료(`server/app/portfolio.md`)만 보고 답함. 프로젝트 내용을 고치면 그 자료도 함께 고치기
 - 문의하기(`contact.html`): career 서버의 문의 API로 보내 운영자 화면 「받은 문의」에 쌓임
 - 첫 화면은 밝은 화면 하나, 문의하기는 시스템의 밝게/어둡게 설정을 따름
 
