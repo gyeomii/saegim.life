@@ -1,19 +1,21 @@
 # saegim.life
 
-> Saegim 브랜드 페이지: "삶을 새기다", Saegim이 만드는 서비스를 모아 보여 주고 각 서비스로 연결
+> 백엔드 개발자 김성겸의 개인 포트폴리오: 직접 만든 개인 프로젝트를 바탕 화면의 앱 창처럼 보여 줌
 
 ## 주요 기능
 
-- 서비스 목록: career(웹 서비스), BlogAutoMate, CodeMetro(Windows 앱 내려받기)로 이동
+- 첫 화면: 아래 독에서 프로젝트를 고르면 그 프로젝트의 창이 열림 (스크립트가 꺼져 있으면 일곱 개가 차례로 놓임)
+- 프로젝트 일곱 개: CodeMetro, BlogAutoMate, 로뎀 POS, career, 암송왕 퀴즈, 출석 관리, 모든성도
+- 블로그, 노션(이력서, 포트폴리오 상세), GitHub 연결
 - 문의하기(`contact.html`): career 서버의 문의 API로 보내 운영자 화면 「받은 문의」에 쌓임
-- 밝게/어둡게는 시스템 설정을 따름
+- 첫 화면은 밝은 화면 하나, 문의하기는 시스템의 밝게/어둡게 설정을 따름
 
 ## 기술 스택
 
 | 구분 | 사용 기술 |
 | --- | --- |
 | Frontend | 정적 HTML, CSS (빌드 도구 없음) |
-| 글꼴 | Noto Serif KR 400, 700 (`fonts/`에 직접 담음, OFL 1.1) |
+| 글꼴 | 첫 화면 Pretendard(가변 글꼴), 문의하기 Noto Serif KR 400, 700 (모두 `fonts/`에 직접 담음, OFL 1.1) |
 | Infra | GitHub Pages, 사용자 지정 도메인 `saegim.life` |
 
 ## 시작하기
@@ -26,20 +28,22 @@
 
 ```text
 .
-├── index.html     # 브랜드 페이지
+├── index.html     # 포트폴리오 (첫 화면)
+├── home.css       # 첫 화면 스타일
 ├── contact.html   # 문의하기
-├── style.css      # 두 페이지 공통 스타일
-├── fonts/         # Noto Serif KR (글자 범위별 woff2와 @font-face)
+├── style.css      # 문의하기 스타일
+├── fonts/         # Pretendard, Noto Serif KR (글자 범위별 woff2와 @font-face, 라이선스)
 ├── logo.svg       # 로고, 파비콘
 ├── logo-512.png   # 홈 화면 아이콘, 링크 미리보기 그림
 └── CNAME          # GitHub Pages 사용자 지정 도메인
 ```
 
-## 서비스 추가
+## 프로젝트 추가
 
-- `index.html`의 `<ul class="list">`에서 `<li>` 하나 복사해 번호, 이름, 종류, 설명, 주소 수정
-- 목록 제목의 개수(`.count span`), 하단 서비스 목록, `contact.html`의 문의 대상(`<select>`)도 함께 수정
-- 문의 대상을 늘리면 career 서버 `ContactIn.topic` 허용 값도 함께 추가 (gyeomii/career.saegim.life)
+- `index.html`의 `<section class="stage">`에서 `<article>` 하나 복사해 id, 색(`--tint`), 창 틀, 내용 수정
+- 맨 아래 `.dock`에 같은 id를 가리키는 링크 추가 (로고가 없으면 표식 모음에 선 아이콘 추가)
+- 설명과 수치는 노션 포트폴리오나 저장소에서 확인된 것만
+- 문의 대상(`contact.html`의 `<select>`)을 늘리면 career 서버 `ContactIn.topic` 허용 값도 함께 추가 (gyeomii/career.saegim.life)
 
 ## 개발 규칙
 

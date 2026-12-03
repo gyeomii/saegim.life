@@ -1,0 +1,101 @@
+/* 첫 화면(index.html) 전용: 바탕 화면. 프로젝트는 독에 놓인 앱이고, 누르면 그 앱의 창이 열림
+   밝은 화면 하나만 둠 (시스템이 어둡게여도 그대로). 대비: 본문 16:1, 보조 글자는 가장 진한 배경 위에서도 5:1 */
+:root { color-scheme: light; --ink:#16181d; --muted:#565c68; --glass:#ffffffb8; --edge:#ffffffd9; --line:#16181d1f; --accent:#2f5bea; --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; --out:cubic-bezier(.16,1,.3,1); }
+* { box-sizing:border-box; margin:0; }
+::selection { background:var(--accent); color:#fff; }
+body { min-height:100vh; display:flex; flex-direction:column; color:var(--ink); font:1rem/1.65 var(--sans); word-break:keep-all; font-variant-numeric:tabular-nums; overflow-x:hidden; -webkit-text-size-adjust:100%; background:#eef0f6; }
+/* 색 번짐: 하나가 22초에 걸쳐 작게 나타나 커지며 사라짐. 셋이 엇갈려 늘 한둘은 보임. 움직임 줄이기 설정이면 처음 색으로 멈춘 채 보임 */
+.sky { position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; animation:hue 48s linear infinite; }
+.sky i { position:absolute; width:64rem; height:64rem; margin:-32rem; border-radius:50%; animation:glow 22s linear infinite; will-change:transform, opacity; }
+.sky i:nth-child(1) { left:12%; top:18%; background:radial-gradient(closest-side,#ffd7a8,transparent); }
+.sky i:nth-child(2) { left:88%; top:8%; background:radial-gradient(closest-side,#b9c8ff,transparent); animation-delay:-7.3s; }
+.sky i:nth-child(3) { left:60%; top:100%; background:radial-gradient(closest-side,#a9ecd8,transparent); animation-delay:-14.6s; }
+/* 색도 천천히 돎: 48초에 색상환 한 바퀴 (번짐 주기와 어긋나 같은 자리에 매번 다른 색이 뜸) */
+@keyframes hue { to { filter:hue-rotate(360deg); } }
+@keyframes glow { 0% { transform:scale(.3); opacity:0; } 35% { opacity:1; } 70% { opacity:.7; } 100% { transform:scale(1.3); opacity:0; } }
+a { color:inherit; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; border-radius:6px; }
+
+/* 상단 줄. 누르는 영역 44px */
+.bar { position:sticky; top:0; z-index:50; display:flex; justify-content:space-between; align-items:center; gap:1rem; height:44px; padding:0 clamp(.75rem,2vw,1.5rem); background:#ffffff8c; backdrop-filter:blur(18px) saturate(1.4); border-bottom:1px solid var(--edge); font-size:.875rem; font-weight:600; }
+.bar .me { display:inline-flex; align-items:center; min-height:44px; font-weight:800; text-decoration:none; }
+.bar nav { display:flex; gap:.25rem; }
+.bar nav a { display:inline-flex; align-items:center; min-height:44px; padding:0 .625rem; text-decoration:none; border-radius:8px; }
+.bar nav a:hover { background:#16181d14; }
+.bar time { color:var(--muted); }
+@media (max-width:40rem) { .bar time { display:none; } }
+
+.desk { flex:1; width:100%; max-width:76rem; margin:0 auto; padding:clamp(2rem,6vw,4.5rem) clamp(1rem,4vw,3rem) 3rem; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:clamp(1.5rem,4vw,4rem); align-items:start; }
+@media (max-width:60rem) { .desk { grid-template-columns:1fr; } }
+h1 { font:800 clamp(2.25rem,4.4vw + .5rem,4.25rem)/1.12 var(--sans); letter-spacing:-0.04em; text-wrap:balance; }
+.intro { margin-top:1.25rem; max-width:30rem; font-size:1.0625rem; color:var(--muted); }
+.intro b { color:var(--ink); }
+.hint { display:inline-flex; align-items:center; gap:.5rem; margin-top:1.5rem; padding:.5rem .875rem; border-radius:999px; background:var(--glass); border:1px solid var(--edge); font-size:.875rem; font-weight:600; box-shadow:0 6px 20px -10px #16181d59; }
+/* 이력서, 포트폴리오 상세, 이메일: 아이콘 버튼 44px. 이름은 올리거나 포커스하면 아래에 뜸 (스크린 리더는 aria-label) */
+.more { display:flex; gap:.5rem; margin-top:1.25rem; }
+.more a { position:relative; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:var(--glass); border:1px solid var(--edge); box-shadow:0 6px 20px -10px #16181d59; transition:transform .25s var(--out), background-color .2s, color .2s; }
+.more a:hover, .more a:focus-visible { transform:translateY(-2px); background:var(--ink); color:#fff; }
+.more svg { width:22px; height:22px; }
+.more span { position:absolute; top:calc(100% + 8px); left:50%; transform:translateX(-50%) translateY(-4px); padding:.25rem .625rem; border-radius:8px; background:var(--ink); color:#fff; font-size:.8125rem; font-weight:600; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .2s, transform .25s var(--out); }
+.more a:hover span, .more a:focus-visible span { opacity:1; transform:translateX(-50%); }
+.hint svg, .go svg { width:16px; height:16px; flex:none; }
+
+/* 창: 앱 종류마다 틀이 다름 (Windows 앱, 웹 브라우저, 태블릿). 스크립트가 꺼져 있으면 일곱 개가 차례로 놓임 */
+.stage { display:grid; gap:2rem; }
+.win { --tx:0px; --ty:0px; position:relative; border-radius:14px; background:#fffffff2; border:1px solid var(--edge); overflow:hidden; transform:translate(var(--tx),var(--ty)); scroll-margin:60px 0 110px;
+  box-shadow:0 2px 4px #16181d14, 0 30px 60px -20px #16181d66, 0 60px 120px -40px var(--tint); }
+.js .win:not(.on) { display:none; }
+.win.open { animation:open .55s var(--out); }
+@keyframes open { from { opacity:0; transform:translate(var(--tx),calc(var(--ty) + 60px)) scale(.9); filter:blur(8px); } }
+.win.drag { box-shadow:0 2px 4px #16181d14, 0 50px 90px -20px #16181d80, 0 60px 120px -40px var(--tint); }
+.chrome { display:flex; align-items:center; gap:.75rem; height:44px; padding:0 .5rem 0 1rem; background:linear-gradient(#fff,#f3f4f8); border-bottom:1px solid var(--line); user-select:none; }
+/* 창 끌기는 마우스가 있는 넓은 화면에서만 (스크립트도 같은 조건) */
+@media (pointer:fine) and (min-width:60rem) { .js .chrome { cursor:grab; } .js .drag .chrome { cursor:grabbing; } }
+.chrome .ico { width:20px; height:20px; border-radius:6px; flex:none; background:var(--tint); }
+.chrome .title { flex:1; font-size:.875rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.chrome .ctl { display:flex; color:var(--muted); }
+.chrome .ctl svg { width:44px; height:44px; padding:14px; }
+.chrome .url { flex:1; display:flex; align-items:center; gap:.5rem; height:28px; padding:0 .75rem; border-radius:999px; background:#16181d0f; font-size:.8125rem; color:var(--muted); white-space:nowrap; overflow:hidden; }
+.chrome .url svg { width:14px; height:14px; flex:none; }
+.chrome .dots { display:flex; gap:6px; }
+.chrome .dots i { width:11px; height:11px; border-radius:50%; background:#16181d26; }
+.win.tab { border-radius:28px; border:10px solid #1d2026; background:#fff; }
+.win.tab .chrome { background:#1d2026; color:#fff; border:0; justify-content:center; height:30px; }
+.win.tab .chrome .title { flex:none; font-size:.8125rem; font-weight:600; }
+.body { padding:clamp(1.25rem,3vw,2.25rem); }
+.body .when { color:var(--muted); font-size:.875rem; font-weight:600; }
+.body h2 { margin:.25rem 0 .75rem; font:800 clamp(1.75rem,2.4vw + .75rem,2.75rem)/1.15 var(--sans); letter-spacing:-0.035em; }
+.body h2:focus { outline:0; }
+.body .lead { font-size:1.125rem; font-weight:600; line-height:1.55; max-width:34rem; text-wrap:pretty; }
+.body ul { list-style:none; padding:0; margin-top:1.25rem; display:grid; gap:.625rem; max-width:36rem; color:var(--muted); }
+.body li { padding-left:1rem; position:relative; }
+.body li::before { content:""; position:absolute; left:0; top:.7em; width:6px; height:6px; border-radius:50%; background:var(--tint); }
+.tech { display:flex; flex-wrap:wrap; gap:.375rem; margin-top:1.25rem; }
+.tech span { padding:.125rem .625rem; border-radius:6px; background:#16181d0d; font-size:.8125rem; font-weight:600; color:var(--muted); }
+.go { display:flex; flex-wrap:wrap; gap:.625rem; margin-top:1.5rem; }
+.go a { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; padding:0 1.125rem; border-radius:10px; border:1px solid var(--line); background:#fff; font-weight:700; font-size:.9375rem; text-decoration:none; transition:transform .25s var(--out), box-shadow .25s; }
+.go a:hover { transform:translateY(-2px); box-shadow:0 10px 24px -12px #16181d73; }
+.go a:first-child { background:var(--ink); color:#fff; border-color:var(--ink); }
+
+/* 독: 프로젝트 일곱 개. 링크라서 스크립트 없이도 그 창으로 이동, 포인터가 지나가면 살짝 커짐 */
+.dock { position:fixed; left:50%; bottom:clamp(.75rem,2vw,1.5rem); z-index:60; transform:translateX(-50%); display:flex; gap:.375rem; padding:.5rem; border-radius:22px; background:#ffffff99; backdrop-filter:blur(20px) saturate(1.5); border:1px solid var(--edge); box-shadow:0 20px 50px -18px #16181d80; max-width:calc(100vw - 1rem); }
+@media (max-width:30rem) { .dock { overflow-x:auto; } }
+/* 앱 아이콘: 위가 조금 밝고 아래가 짙은 면 하나. 가장자리 테두리나 빛 띠는 두지 않음 (모서리에 다른 색이 끼어 보여서) */
+.dock a { position:relative; flex:none; display:grid; place-items:center; width:56px; height:56px; border-radius:13px; color:#fff; text-decoration:none; transition:transform .3s var(--out);
+  background:linear-gradient(180deg, color-mix(in srgb, var(--c) 86%, #fff) 0%, var(--c) 45%, color-mix(in srgb, var(--c) 84%, #000) 100%);
+  box-shadow:0 1px 2px #16181d40, 0 8px 16px -8px var(--c); }
+.dock a:hover, .dock a:focus-visible { transform:translateY(-8px) scale(1.12); }
+.dock a svg { width:100%; height:100%; display:block; filter:drop-shadow(0 2px 2px #00000047); }
+.dock a svg.obj { width:38px; height:38px; color:var(--c); }
+/* 지원하는 브라우저에서는 macOS처럼 모서리를 스쿼클로 */
+@supports (corner-shape:squircle) { .dock a { border-radius:34%; corner-shape:squircle; } }
+.dock a[aria-current]::after { content:""; position:absolute; left:50%; bottom:-7px; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:var(--ink); }
+.dock a span { position:absolute; left:50%; bottom:calc(100% + 14px); transform:translateX(-50%) translateY(4px); padding:.25rem .625rem; border-radius:8px; background:var(--ink); color:#fff; font-size:.8125rem; font-weight:600; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .2s, transform .25s var(--out); }
+.dock a:hover span, .dock a:focus-visible span { opacity:1; transform:translateX(-50%); }
+
+/* 하단: 바탕 화면 구석의 표식. 넓은 화면에서는 독과 같은 줄, 좁으면 독에 가리지 않게 아래를 비움 */
+.foot { width:100%; max-width:76rem; margin:0 auto; padding:0 clamp(1rem,4vw,3rem) 1.75rem; font-size:.875rem; font-weight:600; color:var(--muted); }
+@media (max-width:60rem) { .foot { padding-bottom:6.5rem; } }
+.foot .brand { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; }
+.foot .brand img { width:20px; height:20px; display:block; }
+@media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
