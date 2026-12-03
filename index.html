@@ -3,101 +3,307 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saegim · 삶을 새기다</title>
-<meta name="description" content="살면서 남기고 싶은 것을 새기고 관리하는 서비스 Saegim. 이력서와 블로그 글부터 시작했어요.">
-<meta property="og:title" content="Saegim · 삶을 새기다">
-<meta property="og:description" content="살면서 남기고 싶은 것을 새기고 관리하는 서비스 Saegim. 이력서와 블로그 글부터 시작했어요.">
+<title>김성겸 · 백엔드 개발자</title>
+<meta name="description" content="백엔드 개발자 김성겸의 포트폴리오. 실제로 쓰는 사람이 있는 곳에 만들어 운영하는 개인 프로젝트.">
+<meta property="og:title" content="김성겸 · 백엔드 개발자">
+<meta property="og:description" content="문제를 정의하고, 결과를 숫자로 확인합니다. 실제로 쓰는 사람이 있는 곳에 서비스를 만들어 운영합니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://saegim.life/">
 <meta property="og:image" content="https://saegim.life/logo-512.png">
-<meta name="color-scheme" content="light dark">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo-512.png">
-<link rel="stylesheet" href="fonts/noto-serif-kr.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fonts/pretendard.css">
+<link rel="stylesheet" href="home.css">
+<!-- 스크립트가 켜져 있으면 창을 하나만 보여 줌 (꺼져 있으면 일곱 개가 차례로 놓임) -->
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <a class="brand" href="./"><img src="logo.svg" alt="">Saegim</a>
-    <nav aria-label="상단 메뉴"><a href="#services">서비스</a><a href="contact.html">문의하기</a></nav>
-  </div>
-</header>
-<main>
-  <div class="wrap">
-    <div class="hero">
-      <div>
-        <h1>삶을 새기다</h1>
-        <p class="lead">Saegim은 살면서 남기고 싶은 것을 새기고 관리하는 서비스를 만들어요. 이력서와 블로그 글부터 시작했어요.</p>
-      </div>
-      <svg class="mark" viewBox="112 112 288 296" aria-hidden="true">
-        <path d="M256 112 112 344h72l72-116 72 116h72Z" fill="currentColor"/>
-        <rect x="112" y="372" width="288" height="36" fill="#f4511e"/>
-      </svg>
-    </div>
+<!-- 배경의 색 번짐 셋: 작게 나타나 커지며 사라지기를 되풀이 (꾸밈) -->
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+<!-- 표식 모음: 아래에서 <use href="#i-...">로 불러 씀 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-gh" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10M5 9l5 5 5-5M4 17h12"/></symbol>
+  <symbol id="i-go" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></symbol>
+  <symbol id="i-min" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 8h10"/></symbol>
+  <symbol id="i-max" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3.5" y="3.5" width="9" height="9"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 2.5h10V19H3zM3 11h18"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></symbol>
+  <!-- 독 아이콘 (로고가 없는 프로젝트): macOS 앱 아이콘처럼 색 면 위에 놓인 물건 하나. currentColor는 그 프로젝트 색 -->
+  <defs><linearGradient id="g-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dde2ee"/></linearGradient><linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#f2a900"/></linearGradient></defs>
+  <symbol id="p-pen" viewBox="0 0 36 36"><rect x="7" y="4.5" width="19" height="26" rx="3.5" fill="url(#g-paper)"/><path d="M11.5 11h10M11.5 15.5h10M11.5 20h5.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/><path d="M27.6 13.2l3.2 3.2-10.3 10.3-4.4 1.2 1.2-4.4z" fill="url(#g-gold)"/><path d="M17.3 23.5l3.2 3.2-4.4 1.2z" fill="#3a2a12"/><path d="M27.6 13.2l1.3-1.3a2.26 2.26 0 0 1 3.2 3.2l-1.3 1.3z" fill="#ff8f7a"/></symbol>
+  <symbol id="p-cup" viewBox="0 0 36 36"><ellipse cx="17" cy="30" rx="11" ry="2" fill="#fff" fill-opacity=".55"/><path d="M25 14.5h2.2a3.9 3.9 0 0 1 0 7.8h-2.9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="2.6"/><path d="M8 12h18v7.5a9 9 0 0 1-18 0z" fill="url(#g-paper)"/><ellipse cx="17" cy="12.4" rx="8" ry="1.9" fill="#6b3f1d"/><path d="M13 3.5c-1.2 1.6 1.2 2.9 0 4.6M19.5 3.5c-1.2 1.6 1.2 2.9 0 4.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-opacity=".85" stroke-width="1.8"/></symbol>
+  <symbol id="p-case" viewBox="0 0 36 36"><rect x="7.5" y="5" width="21" height="26" rx="3.5" fill="url(#g-paper)"/><rect x="14.5" y="3.5" width="7" height="4" rx="2" fill="#aeb4c2"/><circle cx="18" cy="15" r="4" fill="currentColor"/><path d="M11 26a7 7 0 0 1 14 0z" fill="currentColor"/></symbol>
+  <symbol id="p-crown" viewBox="0 0 36 36"><path d="M7.5 25 5 10.5l7.5 5.5L18 6l5.5 10 7.5-5.5L28.5 25z" fill="url(#g-gold)"/><rect x="7.5" y="26.5" width="21" height="4" rx="1.6" fill="url(#g-gold)"/><circle cx="18" cy="6" r="2.2" fill="#fff6c9"/><circle cx="5" cy="10.5" r="2" fill="#fff6c9"/><circle cx="31" cy="10.5" r="2" fill="#fff6c9"/><circle cx="18" cy="20.5" r="2" fill="#fff" fill-opacity=".9"/></symbol>
+  <symbol id="p-cal" viewBox="0 0 36 36"><rect x="5.5" y="7" width="25" height="24" rx="4.5" fill="url(#g-paper)"/><path d="M5.5 11.5A4.5 4.5 0 0 1 10 7h16a4.5 4.5 0 0 1 4.5 4.500V14h-25z" fill="#ff6257"/><path d="M11.5 4.500v5M24.5 4.500v5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#e9ecf3" stroke-width="2.4"/><path d="M12.5 22.500l3.8 3.8 7.2-7.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="3"/></symbol>
+  <symbol id="p-users" viewBox="0 0 36 36"><circle cx="25.5" cy="13" r="4.2" fill="#fff" fill-opacity=".6"/><path d="M19 30a7.5 7.5 0 0 1 14 0z" fill="#fff" fill-opacity=".6"/><circle cx="14" cy="12" r="5.5" fill="url(#g-paper)"/><path d="M3.5 31a10.5 10.5 0 0 1 21 0z" fill="url(#g-paper)"/></symbol>
+</svg>
 
-    <!-- 서비스 추가: 아래 li 하나를 복사해 번호, 이름, 종류, 설명, 주소를 바꾸고 .count의 개수를 고침 -->
-    <h2 class="count" id="services">지금 새길 수 있는 것 <span>03</span></h2>
-    <ul class="list">
-      <li>
-        <a class="row" href="https://career.saegim.life/">
-          <span class="no">01</span>
-          <span class="name">career</span>
-          <div>
-            <span class="kind">커리어 · 웹 서비스</span>
-            <p class="desc">내 이름을 건 커리어 사이트를 만들어요. 회사마다 이력서 링크를 따로 보내면 어느 회사가 언제 열었는지 보여요.</p>
-            <span class="go">career.saegim.life 열기</span>
-          </div>
-          <span class="arrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
-        </a>
-      </li>
-      <li>
-        <a class="row" href="https://github.com/gyeomii/blog-auto-mate-releases/releases/latest">
-          <span class="no">02</span>
-          <span class="name">BlogAutoMate</span>
-          <div>
-            <span class="kind">블로그 · Windows 앱</span>
-            <p class="desc">쓴 글을 AI가 다듬고, 내가 승인한 글만 예약한 시각에 티스토리에 발행해요. 네이버 블로그에는 임시저장까지 해 둬요.</p>
-            <span class="go">GitHub에서 설치 파일 내려받기</span>
-          </div>
-          <span class="arrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
-        </a>
-      </li>
-      <li>
-        <a class="row" href="https://github.com/gyeomii/CodeMetro-Releases/releases/latest">
-          <span class="no">03</span>
-          <span class="name">CodeMetro</span>
-          <div>
-            <span class="kind">개발 · Windows 앱</span>
-            <p class="desc">여러 저장소의 Claude Code 세션과 GitHub 이슈, PR을 지하철 노선도 한 장으로 봐요. 세션이 나를 기다리면 알려 주고, 승인 요청에는 앱에서 바로 답해요.</p>
-            <span class="go">GitHub에서 설치 파일 내려받기</span>
-          </div>
-          <span class="arrow"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
-        </a>
-      </li>
-    </ul>
-  </div>
+<header class="bar">
+  <a class="me" href="./">김성겸</a>
+  <nav aria-label="상단 메뉴"><a href="https://gyeomii.tistory.com/">블로그</a><a href="https://app.notion.com/p/gyeomii/422a5c24b44380e896a7dddfb8af20f6">노션</a><a href="https://github.com/gyeomii">GitHub</a><a href="contact.html">문의</a></nav>
+  <time id="clock" aria-hidden="true"></time>
+</header>
+
+<main class="desk">
+  <section>
+    <h1>문제를 정의하고, 결과를 숫자로 확인합니다.</h1>
+    <p class="intro"><b>백엔드 개발자 김성겸</b>입니다. 교회 암송 대회, 카페 계산대, 청년회 출석부처럼 실제로 쓰는 사람이 있는 곳에 서비스를 만들어 운영합니다.</p>
+    <p class="hint"><svg aria-hidden="true"><use href="#i-dl"/></svg>아래 독에서 프로젝트를 골라 보세요.</p>
+    <p class="more">
+      <a href="https://app.notion.com/p/422a5c24b443810a909ffff20e9698c7" aria-label="이력서 (노션)"><svg aria-hidden="true"><use href="#i-doc"/></svg><span>이력서</span></a>
+      <a href="https://app.notion.com/p/422a5c24b443814e82a4f912323622db" aria-label="포트폴리오 상세 (노션)"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>포트폴리오 상세</span></a>
+      <a href="mailto:kimsg7388@gmail.com" aria-label="이메일 보내기, kimsg7388@gmail.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span translate="no">kimsg7388@gmail.com</span></a>
+    </p>
+  </section>
+
+  <!-- 프로젝트 추가: 아래 article 하나를 복사해 id, 색(--tint), 창 틀, 내용을 바꾸고 맨 아래 .dock에도 같은 id의 링크를 추가
+       창 틀은 셋: Windows 앱(.ico + .title + .ctl), 웹(.dots + .url), 태블릿(article에 tab, .title만) -->
+  <section class="stage" aria-label="개인 프로젝트">
+    <article class="win" id="codemetro" style="--tint:#10233f">
+      <div class="chrome"><span class="ico"></span><span class="title">CodeMetro</span><span class="ctl" aria-hidden="true"><svg><use href="#i-min"/></svg><svg><use href="#i-max"/></svg><svg><use href="#i-x"/></svg></span></div>
+      <div class="body">
+        <p class="when">Windows 앱 · 2026.12 첫 배포</p>
+        <h2 tabindex="-1">CodeMetro</h2>
+        <p class="lead">저장소는 노선, 이슈와 PR은 역, 일하고 있는 Claude Code 세션은 열차입니다.</p>
+        <ul>
+          <li>여러 저장소에 세션을 띄워 두고 노선도 한 장으로 봅니다. 열차 색으로 작업 중인지, 내 답을 기다리는지 구분합니다.</li>
+          <li>세션이 나를 기다리면 그 노선이 맨 위로 올라오고 OS 알림이 옵니다. 승인 요청에는 앱에서 바로 답합니다.</li>
+        </ul>
+        <div class="tech"><span>Tauri 2</span><span>Rust</span><span>React 19</span><span>TypeScript</span></div>
+        <div class="go">
+          <a href="https://github.com/gyeomii/CodeMetro-Releases/releases/latest" aria-label="CodeMetro 설치 파일 내려받기"><svg aria-hidden="true"><use href="#i-dl"/></svg>설치 파일 내려받기</a>
+          <a href="https://github.com/gyeomii/CodeMetro-Releases" aria-label="CodeMetro GitHub 저장소"><svg aria-hidden="true"><use href="#i-gh"/></svg>저장소</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="win" id="blogautomate" style="--tint:#e2542b">
+      <div class="chrome"><span class="ico"></span><span class="title">BlogAutoMate</span><span class="ctl" aria-hidden="true"><svg><use href="#i-min"/></svg><svg><use href="#i-max"/></svg><svg><use href="#i-x"/></svg></span></div>
+      <div class="body">
+        <p class="when">Windows 앱 · 배포 중</p>
+        <h2 tabindex="-1">BlogAutoMate</h2>
+        <p class="lead">블로그 글을 다듬어서, 내가 승인한 것만 예약한 시각에 올려 줍니다.</p>
+        <ul>
+          <li>글은 직접 쓰거나, 주제를 주고 Claude, GPT, Gemini 중 하나로 초안을 받습니다.</li>
+          <li>다듬을 때 맞춤법과 문장 흐름을 고치고 티스토리판과 네이버판을 따로 만듭니다.</li>
+          <li>티스토리에는 발행까지, 네이버 블로그에는 임시저장까지 합니다.</li>
+        </ul>
+        <div class="tech"><span>Python</span><span>FastAPI</span><span>Playwright</span><span>Tauri 2</span><span>React 18</span><span>TypeScript</span></div>
+        <div class="go">
+          <a href="https://github.com/gyeomii/blog-auto-mate-releases/releases/latest" aria-label="BlogAutoMate 설치 파일 내려받기"><svg aria-hidden="true"><use href="#i-dl"/></svg>설치 파일 내려받기</a>
+          <a href="https://github.com/gyeomii/blog-auto-mate-releases" aria-label="BlogAutoMate GitHub 저장소"><svg aria-hidden="true"><use href="#i-gh"/></svg>저장소</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="win tab" id="rodem-pos" style="--tint:#1f8a5b">
+      <div class="chrome"><span class="title">Android 태블릿, Windows 앱</span></div>
+      <div class="body">
+        <p class="when">Android 태블릿, Windows 앱 · 2026.05 ~ 2026.07 · 1인 개발</p>
+        <h2 tabindex="-1">로뎀 POS</h2>
+        <p class="lead">카페 계산대에서 인터넷 없이 도는 POS입니다. Android 태블릿과 Windows PC에 같은 코드를 올렸습니다.</p>
+        <ul>
+          <li>영수증은 Android에서 블루투스로, Windows에서 스풀러나 시리얼 포트로 출력합니다.</li>
+          <li>선불권 충전, 사용, 환불은 트랜잭션으로 묶었고 주문을 취소하면 잔액이 돌아옵니다.</li>
+          <li>데이터는 기기 안 SQLite에 두고 JSON으로 백업합니다.</li>
+        </ul>
+        <div class="tech"><span>Flutter</span><span>Dart</span><span>SQLite</span><span>ESC/POS</span></div>
+        <div class="go">
+          <a href="https://github.com/gyeomii/RodemPoS-Releases/releases/latest" aria-label="로뎀 POS 설치 파일 내려받기"><svg aria-hidden="true"><use href="#i-dl"/></svg>설치 파일 내려받기</a>
+          <a href="https://github.com/gyeomii/RodemPoS-Releases" aria-label="로뎀 POS GitHub 저장소"><svg aria-hidden="true"><use href="#i-gh"/></svg>저장소</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="win" id="career" style="--tint:#141416">
+      <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url"><svg aria-hidden="true"><use href="#i-lock"/></svg>career.saegim.life</span></div>
+      <div class="body">
+        <p class="when">웹 서비스 · 2026.11 ~ 운영 중 · 1인 개발</p>
+        <h2 tabindex="-1">career</h2>
+        <p class="lead">이력서를 쓰다가, 나를 더 잘 보여 줄 방법을 고민한 끝에 만들었습니다.</p>
+        <ul>
+          <li>회사마다 다른 링크로 이력서를 보내고, 어느 링크가 언제 열렸는지 봅니다.</li>
+          <li>채용 담당자는 이력서 내용을 챗봇에 물어볼 수 있습니다. 모델이 낸 결과는 이력서 원문과 대조해서 통과한 것만 씁니다.</li>
+          <li>main에 push하면 GitHub Actions가 테스트 스크립트 8개를 돌린 뒤 배포합니다.</li>
+        </ul>
+        <div class="tech"><span>FastAPI</span><span>PostgreSQL 17</span><span>Claude API</span><span>React 18</span></div>
+        <div class="go">
+          <a href="https://career.saegim.life/demo" aria-label="career 데모 보기"><svg aria-hidden="true"><use href="#i-go"/></svg>데모 보기</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="win" id="quiz" style="--tint:#7a4de0">
+      <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url"><svg aria-hidden="true"><use href="#i-lock"/></svg>암송왕 퀴즈</span></div>
+      <div class="body">
+        <p class="when">실시간 퀴즈 플랫폼 · 2026.09 ~ 진행 중 · 1인 개발</p>
+        <h2 tabindex="-1">암송왕 퀴즈</h2>
+        <p class="lead">교회 암송 대회 날, 참가자들이 각자 휴대폰으로 동시에 답을 냈습니다.</p>
+        <ul>
+          <li>2026년 10월 150명 규모 대회에서 썼고, 그때 받은 피드백을 다음 버전에 넣었습니다.</li>
+          <li>실서버 부하 테스트에서 병목 두 곳을 찾아 고쳤습니다. 그 뒤 1,000명이 동시에 접속해도 제출 실패가 없었고, 문제를 열면 전원의 화면이 0.15초 안에 바뀌었습니다.</li>
+        </ul>
+        <div class="tech"><span>FastAPI</span><span>SQLite (WAL)</span><span>SSE</span><span>AWS Lightsail</span></div>
+        <div class="go">
+          <a href="https://app.notion.com/p/422a5c24b443814e82a4f912323622db" aria-label="암송왕 퀴즈, 노션에서 자세히 보기"><svg aria-hidden="true"><use href="#i-go"/></svg>노션에서 자세히 보기</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="win" id="attendance" style="--tint:#2f5bea">
+      <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url"><svg aria-hidden="true"><use href="#i-lock"/></svg>출석 관리</span></div>
+      <div class="body">
+        <p class="when">청년회 출석 관리 시스템 · 2026.05 ~ 운영 중 · 1인 개발</p>
+        <h2 tabindex="-1">출석 관리</h2>
+        <p class="lead">청년회가 엑셀 출석부로 하던 출석 체크와 연말 시상 집계를 웹으로 옮겼습니다.</p>
+        <ul>
+          <li>2026년 11월 기준 멤버 304명, 모임 196회, 출석 15,371건이 들어 있습니다.</li>
+          <li>화면, 엑셀 내보내기, 시상 랭킹은 같은 함수 하나로 집계합니다.</li>
+          <li>구조를 정할 때 비교한 대안은 ADR 2건으로 남겼습니다.</li>
+        </ul>
+        <div class="tech"><span>Next.js 15</span><span>Prisma 6</span><span>PostgreSQL</span><span>Supabase</span></div>
+        <div class="go">
+          <a href="https://app.notion.com/p/422a5c24b443814e82a4f912323622db" aria-label="출석 관리, 노션에서 자세히 보기"><svg aria-hidden="true"><use href="#i-go"/></svg>노션에서 자세히 보기</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="win" id="saints" style="--tint:#c2410c">
+      <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url"><svg aria-hidden="true"><use href="#i-lock"/></svg>모든성도</span></div>
+      <div class="body">
+        <p class="when">교회 관리 통합 플랫폼 · 2026.05 ~ 진행 중 · 3인 팀</p>
+        <h2 tabindex="-1">모든성도</h2>
+        <p class="lead">교회에서 쓰는 성도용 앱과 관리자 화면을 백엔드 하나로 묶고 있습니다.</p>
+        <ul>
+          <li>셋이서 만들고 있고, 저는 아키텍처 설계, 백엔드, 프런트엔드, 데이터 이관을 맡았습니다.</li>
+          <li>교회마다 PostgreSQL 스키마를 따로 둡니다.</li>
+          <li>2026년 12월 런칭이 목표이고 사용자 인수 테스트를 앞두고 있습니다. 테스트 파일은 81개입니다.</li>
+        </ul>
+        <div class="tech"><span>FastAPI</span><span>PostgreSQL 17</span><span>React 18</span><span>Flutter</span></div>
+        <div class="go">
+          <a href="https://app.notion.com/p/422a5c24b443814e82a4f912323622db" aria-label="모든성도, 노션에서 자세히 보기"><svg aria-hidden="true"><use href="#i-go"/></svg>노션에서 자세히 보기</a>
+        </div>
+      </div>
+    </article>
+  </section>
 </main>
-<footer>
-  <div class="wrap foot">
-    <div>
-      <span class="brand"><img src="logo.svg" alt="">Saegim</span>
-      <p>삶을 새기다</p>
-    </div>
-    <div>
-      <h2>서비스</h2>
-      <ul>
-        <li><a href="https://career.saegim.life/">career</a></li>
-        <li><a href="https://github.com/gyeomii/blog-auto-mate-releases/releases/latest">BlogAutoMate</a></li>
-        <li><a href="https://github.com/gyeomii/CodeMetro-Releases/releases/latest">CodeMetro</a></li>
-      </ul>
-    </div>
-    <div>
-      <h2>문의</h2>
-      <a href="mailto:saegim@saegim.life" translate="no">saegim@saegim.life</a>
-    </div>
-  </div>
-  <div class="wrap copy">&copy; 2026 Saegim</div>
+
+<footer class="foot">
+  <span class="brand"><img src="logo.svg" alt="">Saegim</span>
 </footer>
+
+<!-- 기관사: CodeMetro의 승무원 캐릭터. 누르면 개인 프로젝트를 안내하는 챗봇 창이 열림 (스크립트가 있을 때만 보임) -->
+<button class="guide" id="guide" type="button" aria-label="프로젝트 안내 챗봇" aria-expanded="false" aria-controls="chat">
+  <span class="say" aria-hidden="true">프로젝트, 물어보세요</span>
+  <svg viewBox="0 0 18 20" aria-hidden="true">
+    <path class="skin" d="M4 9.5a5 5 0 0 1 10 0V14a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/>
+    <circle class="eye" cx="7.3" cy="10" r="1.1"/><circle class="eye" cx="11.2" cy="10" r="1.1"/>
+    <path class="leg" d="M7 17.5v1.7M11 17.5v1.7"/>
+    <path class="cap" d="M4.6 6.6 4.2 3.5Q9 1.3 13.8 3.5l-.4 3.1zM4.4 6.6h9.4q2 .1 2.6 1.3H4.4z"/>
+    <circle class="badge" cx="9" cy="4.5" r="1"/>
+  </svg>
+</button>
+<section class="chat" id="chat" role="dialog" aria-label="프로젝트 안내 챗봇" hidden>
+  <div class="chrome"><span class="ico"></span><span class="title">기관사에게 묻기</span><button type="button" id="chat-x" aria-label="챗봇 닫기"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="log" id="chat-log" role="log" tabindex="0" aria-label="대화 내용">
+    <p class="bot">안녕하세요, 기관사입니다. 김성겸의 개인 프로젝트 일곱 개를 안내합니다.</p>
+  </div>
+  <div class="asks" id="chat-asks">
+    <button type="button">어떤 프로젝트가 있나요?</button>
+    <button type="button">실제로 쓰인 프로젝트는?</button>
+    <button type="button">암송왕 퀴즈 부하 테스트 결과는?</button>
+  </div>
+  <form id="chat-form">
+    <input id="chat-q" type="text" maxlength="500" autocomplete="off" enterkeyhint="send" required aria-label="질문" placeholder="프로젝트에 대해 물어보세요">
+    <button aria-label="질문 보내기"><svg aria-hidden="true"><use href="#i-go"/></svg></button>
+  </form>
+  <p class="fine">AI가 프로젝트 자료만 보고 답합니다. 질문은 저장하지 않습니다.</p>
+</section>
+
+<nav class="dock" aria-label="프로젝트">
+  <a href="#codemetro" style="--c:#10233f" aria-label="CodeMetro, Windows 앱"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M170 76H116L80 112v32l36 36h54" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round"/><circle cx="170" cy="76" r="24" fill="#fff"/><circle cx="170" cy="76" r="11.5" fill="#FFCB05"/><circle cx="170" cy="180" r="24" fill="#fff"/><circle cx="170" cy="180" r="10" fill="#10233F"/></svg><span>CodeMetro</span></a>
+  <a href="#blogautomate" style="--c:#e2542b" aria-label="BlogAutoMate, Windows 앱"><svg class="obj" aria-hidden="true"><use href="#p-pen"/></svg><span>BlogAutoMate</span></a>
+  <a href="#rodem-pos" style="--c:#1f8a5b" aria-label="로뎀 POS, Android 태블릿과 Windows 앱"><svg class="obj" aria-hidden="true"><use href="#p-cup"/></svg><span>로뎀 POS</span></a>
+  <a href="#career" style="--c:#141416" aria-label="career, 웹 서비스"><svg class="obj" aria-hidden="true"><use href="#p-case"/></svg><span>career</span></a>
+  <a href="#quiz" style="--c:#7a4de0" aria-label="암송왕 퀴즈, 실시간 퀴즈 플랫폼"><svg class="obj" aria-hidden="true"><use href="#p-crown"/></svg><span>암송왕 퀴즈</span></a>
+  <a href="#attendance" style="--c:#2f5bea" aria-label="출석 관리, 청년회 출석 관리 시스템"><svg class="obj" aria-hidden="true"><use href="#p-cal"/></svg><span>출석 관리</span></a>
+  <a href="#saints" style="--c:#c2410c" aria-label="모든성도, 교회 관리 통합 플랫폼"><svg class="obj" aria-hidden="true"><use href="#p-users"/></svg><span>모든성도</span></a>
+</nav>
+
+<script>
+const wins = [...document.querySelectorAll(".win")], links = [...document.querySelectorAll(".dock a")];
+// 창 하나만 열어 둠. 독에서 고르면 그 창으로 포커스를 옮겨 스크린 리더가 제목부터 읽게
+function open(id, focus) {
+  const win = wins.find((w) => w.id === id) || wins[0];
+  wins.forEach((w) => { w.classList.toggle("on", w === win); w.classList.remove("open"); w.style.setProperty("--tx", "0px"); w.style.setProperty("--ty", "0px"); });
+  links.forEach((a) => a.hash === "#" + win.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  void win.offsetWidth; win.classList.add("open");
+  if (focus) { win.scrollIntoView({ block: "nearest" }); win.querySelector("h2").focus({ preventScroll: true }); }
+}
+links.forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", a.hash); open(a.hash.slice(1), true); }));
+const fromHash = () => open(location.hash.slice(1));
+fromHash(); addEventListener("hashchange", fromHash);
+
+// 창 끌기: 제목 줄을 잡고 옮김. 마우스가 있는 넓은 화면에서만 (꾸밈이라 키보드 조작은 두지 않음)
+const canDrag = matchMedia("(pointer:fine) and (min-width:60rem)");
+canDrag.addEventListener("change", fromHash);  // 좁아지면 옮겨 둔 창을 제자리로
+let drag = null;
+addEventListener("pointerdown", (e) => {
+  const bar = canDrag.matches && e.target.closest(".win > .chrome"); if (!bar) return;
+  const win = bar.parentElement;
+  drag = { win, x: e.clientX - parseFloat(win.style.getPropertyValue("--tx")), y: e.clientY - parseFloat(win.style.getPropertyValue("--ty")) };
+  win.classList.remove("open"); win.classList.add("drag"); e.preventDefault();
+});
+addEventListener("pointermove", (e) => { if (!drag) return; drag.win.style.setProperty("--tx", e.clientX - drag.x + "px"); drag.win.style.setProperty("--ty", e.clientY - drag.y + "px"); });
+const drop = () => { drag?.win.classList.remove("drag"); drag = null; };
+addEventListener("pointerup", drop); addEventListener("pointercancel", drop);
+
+const clock = document.getElementById("clock");
+const tick = () => { clock.textContent = new Date().toLocaleString("ko-KR", { month: "long", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit" }); };
+tick(); setInterval(tick, 30000);
+
+// 기관사 챗봇: career 서버(gyeomii/career.saegim.life의 POST /api/portfolio/chat)가 개인 프로젝트 자료만 보고 답함.
+// 답변은 글자 스트림, 구분 문자(U+001E) 뒤는 답변이 아니라 안내 문구. API 키는 서버에만 있음
+const CHAT_API = "https://career.saegim.life/api/portfolio/chat";
+const CHAT_FAIL = "지금은 답할 수 없습니다. kimsg7388@gmail.com 으로 문의해 주세요.";
+const guide = document.getElementById("guide"), chat = document.getElementById("chat"), chatLog = document.getElementById("chat-log");
+const chatForm = document.getElementById("chat-form"), chatQ = document.getElementById("chat-q"), chatAsks = document.getElementById("chat-asks");
+const turns = [];  // 서버에 보내는 대화 이력: user와 assistant가 번갈아 나옴
+let answering = false;
+function showChat(show) { chat.hidden = !show; guide.setAttribute("aria-expanded", show); (show ? chatQ : guide).focus(); }
+function line(kind, text) { const p = document.createElement("p"); p.className = kind; p.textContent = text; chatLog.append(p); chatLog.scrollTop = chatLog.scrollHeight; return p; }
+async function ask(text) {
+  text = text.trim(); if (!text || answering) return;
+  answering = true; chatAsks.hidden = true; chatLog.setAttribute("aria-busy", "true");  // 다 쓴 뒤에 한 번에 읽히게
+  line("user", text); turns.push({ role: "user", content: text });
+  const p = line("bot", ""); let answer = "", note = "";
+  try {
+    // 서버는 12개까지 받고 user로 시작해야 함: 뒤에서 홀수 개를 자르면 항상 user로 시작
+    const r = await fetch(CHAT_API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: turns.slice(-11) }) });
+    if (!r.ok) note = r.status === 429 ? (await r.json()).detail : CHAT_FAIL;
+    else {
+      const reader = r.body.getReader(), decoder = new TextDecoder(); let all = "";
+      for (;;) {
+        const { done, value } = await reader.read(); if (done) break;
+        all += decoder.decode(value, { stream: true }); [answer, note = ""] = all.split("\x1e");
+        p.textContent = answer; chatLog.scrollTop = chatLog.scrollHeight;
+      }
+    }
+  } catch { note = CHAT_FAIL; }
+  // 답변이 없으면 그 질문은 이력에서 빼서 다음 질문이 user로 이어지지 않게
+  if (answer) turns.push({ role: "assistant", content: answer.slice(0, 2000) }); else { turns.pop(); p.remove(); }
+  if (note) line("note", note);
+  chatLog.removeAttribute("aria-busy"); answering = false;
+}
+guide.addEventListener("click", () => showChat(chat.hidden));
+document.getElementById("chat-x").addEventListener("click", () => showChat(false));
+chat.addEventListener("keydown", (e) => { if (e.key === "Escape") showChat(false); });
+chatForm.addEventListener("submit", (e) => { e.preventDefault(); if (answering) return; ask(chatQ.value); chatQ.value = ""; });
+chatAsks.addEventListener("click", (e) => { if (e.target.tagName === "BUTTON") { ask(e.target.textContent); chatQ.focus(); } });
+</script>
 </body>
 </html>
