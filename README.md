@@ -4,7 +4,7 @@
 
 ## 주요 기능
 
-- 서비스 목록: career(웹 서비스), BlogAutoMate(Windows 앱 내려받기)로 이동
+- 서비스 목록: career(웹 서비스), BlogAutoMate, CodeMetro(Windows 앱 내려받기)로 이동
 - 문의하기(`contact.html`): career 서버의 문의 API로 보내 운영자 화면 「받은 문의」에 쌓임
 - 밝게/어둡게는 시스템 설정을 따름
 
