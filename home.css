@@ -98,7 +98,7 @@ h1 { font:800 clamp(2.25rem,4.4vw + .5rem,4.25rem)/1.12 var(--sans); letter-spac
 @media (max-width:60rem) { .foot { padding-bottom:6.5rem; } }
 .foot .brand { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; }
 .foot .brand img { width:20px; height:20px; display:block; }
-/* 기관사와 챗봇 창: 바탕 화면 오른쪽 아래의 도우미. 좁은 화면에서는 독 위로 올림 */
+/* 콩차장(안내 캐릭터)과 챗봇 창: 바탕 화면 오른쪽 아래의 도우미. 좁은 화면에서는 독 위로 올림 */
 .guide { --lc:#10233f; position:fixed; right:clamp(.75rem,2vw,1.5rem); bottom:clamp(.75rem,2vw,1.5rem); z-index:61; display:none; flex-direction:column; align-items:flex-end; gap:.375rem; padding:0; border:0; background:none; font:inherit; color:var(--ink); cursor:pointer; }
 .js .guide { display:flex; }
 .guide svg { width:60px; height:66px; overflow:visible; filter:drop-shadow(0 6px 8px #16181d38); animation:bob 2.6s ease-in-out infinite alternate; transition:transform .3s var(--out); }
@@ -111,6 +111,18 @@ h1 { font:800 clamp(2.25rem,4.4vw + .5rem,4.25rem)/1.12 var(--sans); letter-spac
 .guide .say { padding:.375rem .75rem; border-radius:12px 12px 4px 12px; background:#fff; border:1px solid var(--line); box-shadow:0 8px 20px -12px #16181d73; font-size:.875rem; font-weight:700; white-space:nowrap; }
 .guide[aria-expanded="true"] .say { display:none; }
 @keyframes bob { to { translate:0 -4px; } }
+/* 걷기: 넓은 화면에서 독 오른쪽 빈 곳을 오감 (독을 가리지 않는 범위). 가는 쪽을 쳐다보고, 올리거나 포커스하거나 창이 열리면 멈춤 */
+@media (min-width:60rem) {
+  .js .guide { --walk:max(0px, 50vw - 26rem); animation:walk 20s ease-in-out infinite; }
+  .guide svg { animation-duration:.45s; }
+  .guide .eye { animation:blink 4.8s infinite, look 20s infinite; }
+  .guide .leg { animation:step .45s ease-in-out infinite alternate; }
+  .guide .leg + .leg { animation-direction:alternate-reverse; }
+  .guide:is(:hover, :focus-visible, [aria-expanded="true"]), .guide:is(:hover, :focus-visible, [aria-expanded="true"]) * { animation-play-state:paused; }
+}
+@keyframes walk { 0%, 8% { translate:0; } 46%, 54% { translate:calc(-1 * var(--walk)); } 92%, 100% { translate:0; } }
+@keyframes look { 0%, 7%, 47%, 53%, 93%, 100% { translate:0; } 11%, 43% { translate:-.8px; } 57%, 89% { translate:.8px; } }
+@keyframes step { to { translate:0 -1px; } }
 @keyframes blink { 0%, 94%, 100% { transform:scaleY(1); } 97% { transform:scaleY(.1); } }
 .chat { position:fixed; right:clamp(.75rem,2vw,1.5rem); bottom:calc(clamp(.75rem,2vw,1.5rem) + 78px); z-index:62; display:flex; flex-direction:column; width:min(23rem,100vw - 1.5rem); max-height:min(34rem,100dvh - 7.5rem); border-radius:14px; background:#fff; border:1px solid var(--line); box-shadow:0 2px 4px #16181d14, 0 30px 60px -20px #16181d66; overflow:hidden; animation:open .4s var(--out); }
 .chat[hidden] { display:none; }
