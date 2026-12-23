@@ -121,25 +121,29 @@ h1 { font:800 clamp(2.25rem,4.4vw + .5rem,4.25rem)/1.12 var(--sans); letter-spac
 .foot .brand { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; }
 .foot .brand img { width:20px; height:20px; display:block; }
 /* 콩차장(안내 캐릭터)과 챗봇 창: 바탕 화면 오른쪽 아래의 도우미 */
-.guide { position:fixed; right:clamp(.75rem,2vw,1.5rem); bottom:clamp(.75rem,2vw,1.5rem); z-index:61; display:none; flex-direction:column; align-items:flex-end; gap:.375rem; padding:0; border:0; background:none; font:inherit; color:var(--ink); cursor:pointer; }
+.guide { position:fixed; right:clamp(.75rem,2vw,1.5rem); bottom:clamp(.75rem,2vw,1.5rem); z-index:61; display:none; transform-origin:50% 100%; padding:0; border:0; background:none; font:inherit; color:var(--ink); cursor:pointer; }
 .js .guide { display:flex; }
 /* 그림 한 칸은 84x100, 그린 크기 그대로 보여 줌 (픽셀이 뭉개지지 않게 pixelated). 걷지 않을 때는 서 있는 모습(첫 줄 7번째 칸) */
-.guide .kong { width:84px; height:100px; background:url(kong.png) -504px 0 no-repeat; image-rendering:pixelated; filter:drop-shadow(0 6px 8px #16181d38); transform-origin:50% 100%; animation:bob 2.6s ease-in-out infinite alternate; transition:transform .3s var(--out); }
+.guide .kong { width:84px; height:100px; background:url(kong.png) -504px 0 no-repeat; image-rendering:pixelated; display:block; filter:drop-shadow(0 6px 8px #16181d38); transform-origin:50% 100%; animation:bob 2.6s ease-in-out infinite alternate; transition:transform .3s var(--out); }
 .guide:hover .kong, .guide:focus-visible .kong { transform:scale(1.08) rotate(-4deg); }
-.guide .say { padding:.375rem .75rem; border-radius:12px 12px 4px 12px; background:#fff; border:1px solid var(--line); box-shadow:0 8px 20px -12px #16181d73; font-size:.875rem; font-weight:700; white-space:nowrap; }
-/* 챗봇 창이나 프로젝트 창이 열려 있으면 말풍선을 숨김 (말풍선이 창 아래쪽을 덮지 않게) */
-.guide[aria-expanded="true"] .say { display:none; }
-body:has(.win.on) .guide .say { display:none; }  /* :has()를 모르는 브라우저가 위 규칙까지 버리지 않게 따로 둠 */
+/* 말풍선: 마우스를 올리거나 키보드 포커스가 갔을 때만 머리 위에 뜸. 꼬리는 아래로 캐릭터 머리를 가리킴
+   화면 오른쪽 끝에서 잘리지 않게 왼쪽으로 조금 치우쳐 두고, 꼬리는 그만큼 오른쪽(60%)에 둬서 캐릭터 가운데에 맞춤 */
+.guide .say { position:absolute; left:50%; bottom:calc(100% + 18px); translate:-60% 4px; padding:.375rem .75rem; border-radius:12px; background:#fff; border:1px solid var(--line); box-shadow:0 8px 20px -12px #16181d73; font-size:.875rem; font-weight:700; white-space:nowrap; opacity:0; visibility:hidden; pointer-events:none; transition:opacity .2s, translate .25s var(--out), visibility 0s .2s; }
+.guide .say::after { content:""; position:absolute; left:60%; top:100%; width:10px; height:10px; margin:-5px 0 0 -5px; background:#fff; border-right:1px solid var(--line); border-bottom:1px solid var(--line); rotate:45deg; }
+.guide:is(:hover, :focus-visible) .say { opacity:1; visibility:visible; translate:-60% 0; transition:opacity .2s, translate .25s var(--out); }
+.guide[aria-expanded="true"] .say { opacity:0; visibility:hidden; }
+/* 마우스를 올리거나 포커스가 가거나 챗봇 창이 열리면 앞을 봄 (서 있는 모습). 걷기 움직임은 멈춰 둔 채 그림만 바꿔서, 다시 걸을 때 박자가 어긋나지 않음 */
+.guide:is(:hover, :focus-visible, [aria-expanded="true"]) .kong { background-position:-504px 0 !important; }
 @keyframes bob { to { translate:0 -4px; } }
 /* 걷기: 넓은 화면에서 오른쪽 아래를 한 바퀴 돎 (24초). 왼쪽으로 갈 때는 왼쪽 모습, 안쪽으로 들어갈 때는 뒷모습, 오른쪽으로 갈 때는 오른쪽 모습, 앞으로 나올 때는 앞모습
-   안쪽 줄에서는 조금 작게 보임. 올리거나 포커스하거나 챗봇 창이 열리면 멈춤. 세 움직임(자리, 방향, 발걸음)은 같은 24초 박자를 씀 */
+   안쪽 줄에서는 말풍선까지 조금 작게 보임. 올리거나 포커스하거나 챗봇 창이 열리면 멈춰서 앞을 봄. 자리와 방향은 같은 24초 박자를 씀 */
 @media (min-width:60rem) {
   .js .guide { --walk:max(0px, 60vw - 20rem); animation:walk 24s linear infinite; }
-  .js .guide .kong { animation:face 24s step-end infinite, steps .7s steps(6) infinite, depth 24s linear infinite; }
-  .guide:is(:hover, :focus-visible, [aria-expanded="true"]), .guide:is(:hover, :focus-visible, [aria-expanded="true"]) * { animation-play-state:paused; }
+  .js .guide .kong { animation:face 24s step-end infinite, steps .7s steps(6) infinite; }
+  /* 멈출 때는 자리와 그림을 함께 멈춤. 위 .kong 규칙보다 명시도가 높아야 animation 단축 속성에 덮이지 않음 */
+  .js .guide:is(:hover, :focus-visible, [aria-expanded="true"]), .js .guide:is(:hover, :focus-visible, [aria-expanded="true"]) .kong { animation-play-state:paused; }
 }
-@keyframes walk { 0%, 100% { translate:0 0; } 40% { translate:calc(-1 * var(--walk)) 0; } 50% { translate:calc(-1 * var(--walk)) -28px; } 90% { translate:0 -28px; } }
-@keyframes depth { 0%, 40%, 100% { scale:1; } 50%, 90% { scale:.85; } }
+@keyframes walk { 0%, 100% { translate:0 0; scale:1; } 40% { translate:calc(-1 * var(--walk)) 0; scale:1; } 50% { translate:calc(-1 * var(--walk)) -28px; scale:.85; } 90% { translate:0 -28px; scale:.85; } }
 /* 방향: 그림의 줄을 고름 (앞 0, 뒤 -100px, 왼쪽 -200px, 오른쪽 -300px) */
 @keyframes face { 0% { background-position-y:-200px; } 40% { background-position-y:-100px; } 50% { background-position-y:-300px; } 90%, 100% { background-position-y:0; } }
 /* 발걸음: 그 줄의 6칸을 차례로 */
