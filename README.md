@@ -40,6 +40,7 @@
 ├── contact.html   # 문의하기
 ├── style.css      # 문의하기 스타일
 ├── fonts/         # Pretendard, Noto Serif KR (글자 범위별 woff2와 @font-face, 라이선스)
+├── icons.png      # 앱 아이콘 픽셀 그림 (PixelLab으로 만듦, 한 칸 48x48)
 ├── kong.png       # 콩차장 픽셀 그림 (PixelLab으로 만듦, 한 칸 84x100, 방향별 걷기 6칸씩)
 ├── logo.svg       # 로고, 파비콘
 ├── logo-512.png   # 홈 화면 아이콘, 링크 미리보기 그림
@@ -49,7 +50,7 @@
 ## 프로젝트 추가
 
 - `index.html`의 `<section class="stage">`에서 `<article>` 하나 복사해 id, 색(`--tint`), 창 틀, 내용 수정
-- `<nav class="apps">`에 같은 id를 가리키는 링크 추가 (로고가 없으면 표식 모음에 앱 아이콘 `<symbol id="p-...">` 추가)
+- `<nav class="apps">`에 같은 id를 가리키는 링크 추가 (로고가 없으면 `icons.png` 끝에 48x48 그림을 한 칸 붙이고 링크의 `--i`에 그 칸 번호 지정)
 - 창 닫기 버튼은 스크립트가 넣으므로 따로 쓰지 않음
 - 설명과 수치는 노션 포트폴리오나 저장소에서 확인된 것만
 - 문의 대상(`contact.html`의 `<select>`)을 늘리면 career 서버 `ContactIn.topic` 허용 값도 함께 추가 (gyeomii/career.saegim.life)
