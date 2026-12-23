@@ -12,6 +12,7 @@
   - 스크립트가 꺼져 있으면 창 열한 개가 차례로 놓임
 - 프로젝트 열한 개: CodeMetro, BlogAutoMate, Booffice, 로뎀 POS, career, 암송왕 퀴즈, 출석 관리, 모든성도, SaintsMap, Shofar, 살림
 - 블로그, 노션(이력서, 포트폴리오 상세), GitHub 연결
+- 콩차장: 넓은 화면에서 오른쪽 아래를 돌아다니는 픽셀 캐릭터. 가는 방향에 따라 옆모습, 뒷모습, 앞모습으로 걸음
 - 콩차장 챗봇(`index.html` 오른쪽 아래): career 서버의 `POST /api/portfolio/chat`이 개인 프로젝트 자료(`server/app/portfolio.md`)만 보고 답함. 프로젝트 내용을 고치면 그 자료도 함께 고치기
 - 문의하기(`contact.html`): career 서버의 문의 API로 보내 운영자 화면 「받은 문의」에 쌓임
 - 첫 화면은 밝은 화면 하나, 문의하기는 시스템의 밝게/어둡게 설정을 따름
@@ -39,6 +40,7 @@
 ├── contact.html   # 문의하기
 ├── style.css      # 문의하기 스타일
 ├── fonts/         # Pretendard, Noto Serif KR (글자 범위별 woff2와 @font-face, 라이선스)
+├── kong.png       # 콩차장 픽셀 그림 (PixelLab으로 만듦, 한 칸 84x100, 방향별 걷기 6칸씩)
 ├── logo.svg       # 로고, 파비콘
 ├── logo-512.png   # 홈 화면 아이콘, 링크 미리보기 그림
 └── CNAME          # GitHub Pages 사용자 지정 도메인
