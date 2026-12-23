@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="logo-512.png">
 <link rel="stylesheet" href="fonts/pretendard.css">
 <link rel="stylesheet" href="home.css">
-<!-- 스크립트가 켜져 있으면 창을 하나만 보여 줌 (꺼져 있으면 일곱 개가 차례로 놓임) -->
+<!-- 스크립트가 켜져 있으면 앱을 누를 때 그 창만 엶 (꺼져 있으면 창이 모두 차례로 놓임) -->
 <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -32,7 +32,7 @@
   <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></symbol>
   <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6l2 2.5h10V19H3zM3 11h18"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></symbol>
-  <!-- 독 아이콘 (로고가 없는 프로젝트): macOS 앱 아이콘처럼 색 면 위에 놓인 물건 하나. currentColor는 그 프로젝트 색 -->
+  <!-- 앱 아이콘 (로고가 없는 프로젝트): macOS 앱 아이콘처럼 색 면 위에 놓인 물건 하나. currentColor는 그 프로젝트 색 -->
   <defs><linearGradient id="g-paper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dde2ee"/></linearGradient><linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#f2a900"/></linearGradient></defs>
   <symbol id="p-pen" viewBox="0 0 36 36"><rect x="7" y="4.5" width="19" height="26" rx="3.5" fill="url(#g-paper)"/><path d="M11.5 11h10M11.5 15.5h10M11.5 20h5.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity=".45" stroke-width="2"/><path d="M27.6 13.2l3.2 3.2-10.3 10.3-4.4 1.2 1.2-4.4z" fill="url(#g-gold)"/><path d="M17.3 23.5l3.2 3.2-4.4 1.2z" fill="#3a2a12"/><path d="M27.6 13.2l1.3-1.3a2.26 2.26 0 0 1 3.2 3.2l-1.3 1.3z" fill="#ff8f7a"/></symbol>
   <symbol id="p-cup" viewBox="0 0 36 36"><ellipse cx="17" cy="30" rx="11" ry="2" fill="#fff" fill-opacity=".55"/><path d="M25 14.5h2.2a3.9 3.9 0 0 1 0 7.8h-2.9" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="2.6"/><path d="M8 12h18v7.5a9 9 0 0 1-18 0z" fill="url(#g-paper)"/><ellipse cx="17" cy="12.4" rx="8" ry="1.9" fill="#6b3f1d"/><path d="M13 3.5c-1.2 1.6 1.2 2.9 0 4.6M19.5 3.5c-1.2 1.6 1.2 2.9 0 4.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-opacity=".85" stroke-width="1.8"/></symbol>
@@ -40,6 +40,10 @@
   <symbol id="p-crown" viewBox="0 0 36 36"><path d="M7.5 25 5 10.5l7.5 5.5L18 6l5.5 10 7.5-5.5L28.5 25z" fill="url(#g-gold)"/><rect x="7.5" y="26.5" width="21" height="4" rx="1.6" fill="url(#g-gold)"/><circle cx="18" cy="6" r="2.2" fill="#fff6c9"/><circle cx="5" cy="10.5" r="2" fill="#fff6c9"/><circle cx="31" cy="10.5" r="2" fill="#fff6c9"/><circle cx="18" cy="20.5" r="2" fill="#fff" fill-opacity=".9"/></symbol>
   <symbol id="p-cal" viewBox="0 0 36 36"><rect x="5.5" y="7" width="25" height="24" rx="4.5" fill="url(#g-paper)"/><path d="M5.5 11.5A4.5 4.5 0 0 1 10 7h16a4.5 4.5 0 0 1 4.5 4.500V14h-25z" fill="#ff6257"/><path d="M11.5 4.500v5M24.5 4.500v5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#e9ecf3" stroke-width="2.4"/><path d="M12.5 22.500l3.8 3.8 7.2-7.6" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-width="3"/></symbol>
   <symbol id="p-users" viewBox="0 0 36 36"><circle cx="25.5" cy="13" r="4.2" fill="#fff" fill-opacity=".6"/><path d="M19 30a7.5 7.5 0 0 1 14 0z" fill="#fff" fill-opacity=".6"/><circle cx="14" cy="12" r="5.5" fill="url(#g-paper)"/><path d="M3.5 31a10.5 10.5 0 0 1 21 0z" fill="url(#g-paper)"/></symbol>
+  <symbol id="p-office" viewBox="0 0 36 36"><rect x="8" y="4.5" width="20" height="27" rx="3.5" fill="url(#g-paper)"/><path d="M13.5 10.5h2M20.5 10.5h2M13.5 15.5h2M20.5 15.5h2M13.5 20.5h2M20.5 20.5h2" fill="none" stroke-linecap="round" stroke="currentColor" stroke-width="3"/><path d="M15 31.5v-4.500a3 3 0 0 1 6 0v4.500z" fill="currentColor"/></symbol>
+  <symbol id="p-bell" viewBox="0 0 36 36"><path d="M18 5.500a8.500 8.500 0 0 0-8.500 8.500v5.500L6.500 25h23l-3-5.500V14A8.500 8.500 0 0 0 18 5.500z" fill="url(#g-gold)"/><path d="M14 27.500a4 4 0 0 0 8 0z" fill="url(#g-paper)"/><circle cx="26.500" cy="9" r="4.500" fill="#ff6257"/></symbol>
+  <symbol id="p-pin" viewBox="0 0 36 36"><ellipse cx="18" cy="31" rx="7" ry="1.800" fill="#fff" fill-opacity=".55"/><path d="M18 4a10.500 10.500 0 0 0-10.500 10.500C7.500 22 18 31 18 31s10.500-9 10.500-16.500A10.500 10.500 0 0 0 18 4z" fill="url(#g-paper)"/><circle cx="18" cy="14.500" r="4.200" fill="currentColor"/></symbol>
+  <symbol id="p-coin" viewBox="0 0 36 36"><circle cx="18" cy="18" r="13" fill="url(#g-gold)"/><circle cx="18" cy="18" r="9.800" fill="none" stroke="#fff6c9" stroke-width="1.400"/><path d="M12.500 13.500l2.700 9 2.800-8 2.800 8 2.700-9M11.500 17.500h13" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#7a4b00" stroke-width="1.900"/></symbol>
 </svg>
 
 <header class="bar">
@@ -52,7 +56,7 @@
   <section>
     <h1>문제를 정의하고, 결과를 숫자로 확인합니다.</h1>
     <p class="intro"><b>백엔드 개발자 김성겸</b>입니다. 교회 암송 대회, 카페 계산대, 청년회 출석부처럼 실제로 쓰는 사람이 있는 곳에 서비스를 만들어 운영합니다.</p>
-    <p class="hint"><svg aria-hidden="true"><use href="#i-dl"/></svg>아래 독에서 프로젝트를 골라 보세요.</p>
+    <p class="hint">앱을 누르면 프로젝트 창이 열립니다.</p>
     <p class="more">
       <a href="https://app.notion.com/p/422a5c24b443810a909ffff20e9698c7" aria-label="이력서 (노션)"><svg aria-hidden="true"><use href="#i-doc"/></svg><span>이력서</span></a>
       <a href="https://app.notion.com/p/422a5c24b443814e82a4f912323622db" aria-label="포트폴리오 상세 (노션)"><svg aria-hidden="true"><use href="#i-folder"/></svg><span>포트폴리오 상세</span></a>
@@ -60,7 +64,22 @@
     </p>
   </section>
 
-  <!-- 프로젝트 추가: 아래 article 하나를 복사해 id, 색(--tint), 창 틀, 내용을 바꾸고 맨 아래 .dock에도 같은 id의 링크를 추가
+  <!-- 바탕 화면의 앱: 프로젝트 하나가 앱 하나. 링크라서 스크립트 없이도 그 창으로 이동 -->
+  <nav class="apps" aria-label="프로젝트">
+    <a href="#codemetro" style="--c:#10233f" aria-label="CodeMetro, Windows 앱"><span class="icon"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M170 76H116L80 112v32l36 36h54" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round"/><circle cx="170" cy="76" r="24" fill="#fff"/><circle cx="170" cy="76" r="11.5" fill="#FFCB05"/><circle cx="170" cy="180" r="24" fill="#fff"/><circle cx="170" cy="180" r="10" fill="#10233F"/></svg></span><span class="name">CodeMetro</span></a>
+    <a href="#blogautomate" style="--c:#e2542b" aria-label="BlogAutoMate, Windows 앱"><span class="icon"><svg class="obj" aria-hidden="true"><use href="#p-pen"/></svg></span><span class="name">BlogAutoMate</span></a>
+    <a href="#booffice" style="--c:#3d4a8a" aria-label="Booffice, Windows 앱"><span class="icon"><svg class="obj" aria-hidden="true"><use href="#p-office"/></svg></span><span class="name">Booffice</span></a>
+    <a href="#rodem-pos" style="--c:#1f8a5b" aria-label="로뎀 POS, Android 태블릿과 Windows 앱"><span class="icon"><svg class="obj" aria-hidden="true"><use href="#p-cup"/></svg></span><span class="name">로뎀 POS</span></a>
+    <a href="#career" style="--c:#141416" aria-label="career, 웹 서비스"><span class="icon"><svg class="obj" aria-hidden="true"><use href="#p-case"/></svg></span><span class="name">career</span></a>
+    <a href="#quiz" style="--c:#7a4de0" aria-label="암송왕 퀴즈, 실시간 퀴즈 플랫폼"><span class="icon"><svg class="obj" aria-hidden="true"><use href="#p-crown"/></svg></span><span class="name">암송왕 퀴즈</span></a>
+    <a href="#attendance" style="--c:#2f5bea" aria-label="출석 관리, 청년회 출석 관리 시스템"><span class="icon"><svg class="obj" aria-hidden="true"><use href="#p-cal"/></svg></span><span class="name">출석 관리</span></a>
+    <a href="#saints" style="--c:#c2410c" aria-label="모든성도, 교회 관리 통합 플랫폼"><span class="icon"><svg class="obj" aria-hidden="true"><use href="#p-users"/></svg></span><span class="name">모든성도</span></a>
+    <a href="#saintsmap" style="--c:#0e7490" aria-label="SaintsMap, 구역 배치 지도"><span class="icon"><svg class="obj" aria-hidden="true"><use href="#p-pin"/></svg></span><span class="name">SaintsMap</span></a>
+    <a href="#shofar" style="--c:#2d6a4f" aria-label="Shofar, 임원 공지 앱"><span class="icon"><svg class="obj" aria-hidden="true"><use href="#p-bell"/></svg></span><span class="name">Shofar</span></a>
+    <a href="#sallim" style="--c:#b8336a" aria-label="살림, 가계부"><span class="icon"><svg class="obj" aria-hidden="true"><use href="#p-coin"/></svg></span><span class="name">살림</span></a>
+  </nav>
+
+  <!-- 프로젝트 추가: 아래 article 하나를 복사해 id, 색(--tint), 창 틀, 내용을 바꾸고 위 .apps에도 같은 id의 링크를 추가
        창 틀은 셋: Windows 앱(.ico + .title + .ctl), 웹(.dots + .url), 태블릿(article에 tab, .title만) -->
   <section class="stage" aria-label="개인 프로젝트">
     <article class="win" id="codemetro" style="--tint:#10233f">
@@ -97,6 +116,21 @@
           <a href="https://github.com/gyeomii/blog-auto-mate-releases/releases/latest" aria-label="BlogAutoMate 설치 파일 내려받기"><svg aria-hidden="true"><use href="#i-dl"/></svg>설치 파일 내려받기</a>
           <a href="https://github.com/gyeomii/blog-auto-mate-releases" aria-label="BlogAutoMate GitHub 저장소"><svg aria-hidden="true"><use href="#i-gh"/></svg>저장소</a>
         </div>
+      </div>
+    </article>
+
+    <article class="win" id="booffice" style="--tint:#3d4a8a">
+      <div class="chrome"><span class="ico"></span><span class="title">Booffice</span><span class="ctl" aria-hidden="true"><svg><use href="#i-min"/></svg><svg><use href="#i-max"/></svg><svg><use href="#i-x"/></svg></span></div>
+      <div class="body">
+        <p class="when">Windows 앱 · 2026.12 첫 배포 · 1인 개발</p>
+        <h2 tabindex="-1">Booffice</h2>
+        <p class="lead">AI 직원에게 목표 하나를 맡기면, 계획부터 최종 보고까지 결재 세 번으로 진행합니다.</p>
+        <ul>
+          <li>CEO, 기획, 개발, QA 직원이 계획, 기획, 기획 검토, 작업, 검수, 최종 보고 순서로 일합니다. 저는 계획, 기획, 최종 보고에서 승인하거나 반려합니다.</li>
+          <li>git 저장소를 지정하면 직원이 그 저장소의 규칙을 읽고 브랜치를 만들어 커밋합니다. 마지막 승인 뒤에 초안 PR을 올립니다.</li>
+          <li>결재는 디스코드에서도 할 수 있고, 직원들이 일하는 모습은 픽셀 사옥 화면으로 봅니다.</li>
+        </ul>
+        <div class="tech"><span>Tauri 2</span><span>React 18</span><span>Python 3.13</span><span>FastAPI</span><span>SQLite</span><span>Claude Code CLI</span></div>
       </div>
     </article>
 
@@ -189,6 +223,51 @@
         </div>
       </div>
     </article>
+
+    <article class="win" id="saintsmap" style="--tint:#0e7490">
+      <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url"><svg aria-hidden="true"><use href="#i-lock"/></svg>SaintsMap</span></div>
+      <div class="body">
+        <p class="when">구역 배치 지도 · 2026.08부터 · 1인 개발</p>
+        <h2 tabindex="-1">SaintsMap</h2>
+        <p class="lead">성도 주소를 지도에 구역별 색으로 찍어, 구역 배치와 차편 배정을 조정합니다.</p>
+        <ul>
+          <li>CSV로 명단을 올리면 주소를 좌표로 바꿔 지도에 표시하고, 조정한 배치는 다시 CSV로 내려받습니다.</li>
+          <li>차편은 실제 주행 시간으로 배정합니다. 한 차의 이동은 35분을 넘지 않고, 누구도 곧장 갈 때의 1.5배 + 5분보다 오래 타지 않습니다.</li>
+          <li>배정 검토를 Claude에 맡길 때는 번호와 지점 간 주행 시간만 보냅니다. 이름, 주소, 좌표는 보내지 않습니다.</li>
+        </ul>
+        <div class="tech"><span>Next.js 16</span><span>React 19</span><span>카카오맵</span><span>Upstash Redis</span><span>Claude API</span></div>
+      </div>
+    </article>
+
+    <article class="win" id="shofar" style="--tint:#2d6a4f">
+      <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url"><svg aria-hidden="true"><use href="#i-lock"/></svg>Shofar</span></div>
+      <div class="body">
+        <p class="when">임원 공지 앱(PWA) · 2026.12부터 · 1인 개발</p>
+        <h2 tabindex="-1">Shofar</h2>
+        <p class="lead">청년회 임원이 아직 확인하지 않은 공지를 맨 위에서 먼저 보게 합니다.</p>
+        <ul>
+          <li>공지를 올리거나 고치면 푸시 알림이 가고, 확인하지 않은 사람에게만 다시 알립니다. 밤 11시부터 아침 7시 사이의 알림은 보류합니다.</li>
+          <li>인증 코드로 가입을 신청하면 관리자가 승인합니다. 역할은 관리자, 회장단, 임원 세 단계입니다.</li>
+          <li>Firestore 보안 규칙과 Cloud Functions 테스트를 PR마다 GitHub Actions에서 돌립니다.</li>
+        </ul>
+        <div class="tech"><span>React 19</span><span>TypeScript</span><span>Cloud Firestore</span><span>Cloud Functions</span><span>FCM</span></div>
+      </div>
+    </article>
+
+    <article class="win" id="sallim" style="--tint:#b8336a">
+      <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url"><svg aria-hidden="true"><use href="#i-lock"/></svg>살림</span></div>
+      <div class="body">
+        <p class="when">가계부(PWA) · 2026.12부터 · 1인 개발</p>
+        <h2 tabindex="-1">살림</h2>
+        <p class="lead">이번 달 목표액에서 얼마 썼고 얼마 남았는지만 보는 가계부입니다.</p>
+        <ul>
+          <li>수입과 자산 관리, 카드와 은행 연동은 넣지 않았습니다. 캘린더에서 날짜를 눌러 지출만 적습니다.</li>
+          <li>생신 선물이나 여행 같은 특수비는 따로 떼고, 생활비 잔액은 목표액에서 특수비를 뺀 값으로 봅니다.</li>
+          <li>초대 코드로 가족이 같은 가계부에 함께 적습니다. 테이블 7개 모두 행 수준 보안(RLS)을 켰습니다.</li>
+        </ul>
+        <div class="tech"><span>React 19</span><span>TypeScript</span><span>Vite</span><span>Supabase</span><span>Vercel</span></div>
+      </div>
+    </article>
   </section>
 </main>
 
@@ -210,7 +289,7 @@
 <section class="chat" id="chat" role="dialog" aria-label="프로젝트 안내 챗봇" hidden>
   <div class="chrome"><span class="ico"></span><span class="title">콩차장에게 묻기</span><button type="button" id="chat-x" aria-label="챗봇 닫기"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
   <div class="log" id="chat-log" role="log" tabindex="0" aria-label="대화 내용">
-    <p class="bot">안녕하세요, 콩차장입니다. 김성겸의 개인 프로젝트 일곱 개를 안내합니다.</p>
+    <p class="bot">안녕하세요, 콩차장입니다. 김성겸의 개인 프로젝트를 안내합니다.</p>
   </div>
   <div class="asks" id="chat-asks">
     <button type="button">어떤 프로젝트가 있나요?</button>
@@ -224,26 +303,34 @@
   <p class="fine">AI가 프로젝트 자료만 보고 답합니다. 질문은 저장하지 않습니다.</p>
 </section>
 
-<nav class="dock" aria-label="프로젝트">
-  <a href="#codemetro" style="--c:#10233f" aria-label="CodeMetro, Windows 앱"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M170 76H116L80 112v32l36 36h54" fill="none" stroke="#fff" stroke-width="26" stroke-linejoin="round"/><circle cx="170" cy="76" r="24" fill="#fff"/><circle cx="170" cy="76" r="11.5" fill="#FFCB05"/><circle cx="170" cy="180" r="24" fill="#fff"/><circle cx="170" cy="180" r="10" fill="#10233F"/></svg><span>CodeMetro</span></a>
-  <a href="#blogautomate" style="--c:#e2542b" aria-label="BlogAutoMate, Windows 앱"><svg class="obj" aria-hidden="true"><use href="#p-pen"/></svg><span>BlogAutoMate</span></a>
-  <a href="#rodem-pos" style="--c:#1f8a5b" aria-label="로뎀 POS, Android 태블릿과 Windows 앱"><svg class="obj" aria-hidden="true"><use href="#p-cup"/></svg><span>로뎀 POS</span></a>
-  <a href="#career" style="--c:#141416" aria-label="career, 웹 서비스"><svg class="obj" aria-hidden="true"><use href="#p-case"/></svg><span>career</span></a>
-  <a href="#quiz" style="--c:#7a4de0" aria-label="암송왕 퀴즈, 실시간 퀴즈 플랫폼"><svg class="obj" aria-hidden="true"><use href="#p-crown"/></svg><span>암송왕 퀴즈</span></a>
-  <a href="#attendance" style="--c:#2f5bea" aria-label="출석 관리, 청년회 출석 관리 시스템"><svg class="obj" aria-hidden="true"><use href="#p-cal"/></svg><span>출석 관리</span></a>
-  <a href="#saints" style="--c:#c2410c" aria-label="모든성도, 교회 관리 통합 플랫폼"><svg class="obj" aria-hidden="true"><use href="#p-users"/></svg><span>모든성도</span></a>
-</nav>
-
 <script>
-const wins = [...document.querySelectorAll(".win")], links = [...document.querySelectorAll(".dock a")];
-// 창 하나만 열어 둠. 독에서 고르면 그 창으로 포커스를 옮겨 스크린 리더가 제목부터 읽게
+const wins = [...document.querySelectorAll(".win")], links = [...document.querySelectorAll(".apps a")];
+// 앱을 누르면 그 창 하나만 엶. id에 맞는 창이 없으면 모두 닫힌 바탕 화면. 열 때 포커스를 옮겨 스크린 리더가 제목부터 읽게
 function open(id, focus) {
-  const win = wins.find((w) => w.id === id) || wins[0];
+  const win = wins.find((w) => w.id === id);
   wins.forEach((w) => { w.classList.toggle("on", w === win); w.classList.remove("open"); w.style.setProperty("--tx", "0px"); w.style.setProperty("--ty", "0px"); });
-  links.forEach((a) => a.hash === "#" + win.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  links.forEach((a) => win && a.hash === "#" + win.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  if (!win) return;
+  // 누른 앱 아이콘 자리에서 커지며 열림
+  const from = links.find((a) => a.hash === "#" + win.id)?.firstElementChild.getBoundingClientRect(), box = win.getBoundingClientRect();
+  if (from) win.style.transformOrigin = `${from.x + from.width / 2 - box.x}px ${from.y + from.height / 2 - box.y}px`;
   void win.offsetWidth; win.classList.add("open");
-  if (focus) { win.scrollIntoView({ block: "nearest" }); win.querySelector("h2").focus({ preventScroll: true }); }
+  if (focus) win.querySelector("h2").focus({ preventScroll: true });
 }
+// 창 닫기: 주소의 #을 지우고, 포커스는 그 창을 연 앱으로 되돌림
+function shut() {
+  const link = links.find((a) => a.hasAttribute("aria-current")); if (!link) return;
+  history.replaceState(null, "", location.pathname + location.search); open(""); link.focus();
+}
+// 닫기 버튼: 웹 창은 맨 왼쪽 빨간 점, Windows 앱과 태블릿 창은 오른쪽 X
+wins.forEach((w) => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "shut";
+  b.setAttribute("aria-label", w.querySelector("h2").textContent + " 창 닫기");
+  b.innerHTML = '<svg aria-hidden="true"><use href="#i-x"/></svg>'; b.addEventListener("click", shut);
+  const dots = w.querySelector(".dots");
+  if (dots) { dots.removeAttribute("aria-hidden"); dots.firstElementChild.replaceWith(b); } else w.querySelector(".chrome").append(b);
+});
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !e.target.closest?.(".chat")) shut(); });
 links.forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); history.replaceState(null, "", a.hash); open(a.hash.slice(1), true); }));
 const fromHash = () => open(location.hash.slice(1));
 fromHash(); addEventListener("hashchange", fromHash);
@@ -253,7 +340,7 @@ const canDrag = matchMedia("(pointer:fine) and (min-width:60rem)");
 canDrag.addEventListener("change", fromHash);  // 좁아지면 옮겨 둔 창을 제자리로
 let drag = null;
 addEventListener("pointerdown", (e) => {
-  const bar = canDrag.matches && e.target.closest(".win > .chrome"); if (!bar) return;
+  const bar = canDrag.matches && !e.target.closest("button") && e.target.closest(".win > .chrome"); if (!bar) return;
   const win = bar.parentElement;
   drag = { win, x: e.clientX - parseFloat(win.style.getPropertyValue("--tx")), y: e.clientY - parseFloat(win.style.getPropertyValue("--ty")) };
   win.classList.remove("open"); win.classList.add("drag"); e.preventDefault();

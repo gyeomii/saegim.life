@@ -1,11 +1,16 @@
 # saegim.life
 
-> 백엔드 개발자 김성겸의 개인 포트폴리오: 직접 만든 개인 프로젝트를 바탕 화면의 앱 창처럼 보여 줌
+> 백엔드 개발자 김성겸의 개인 포트폴리오: 직접 만든 개인 프로젝트를 맥 바탕 화면의 앱처럼 보여 줌
 
 ## 주요 기능
 
-- 첫 화면: 아래 독에서 프로젝트를 고르면 그 프로젝트의 창이 열림 (스크립트가 꺼져 있으면 일곱 개가 차례로 놓임)
-- 프로젝트 일곱 개: CodeMetro, BlogAutoMate, 로뎀 POS, career, 암송왕 퀴즈, 출석 관리, 모든성도
+- 첫 화면: 바탕 화면에 프로젝트가 앱 아이콘으로 놓이고, 앱을 누르면 그 프로젝트의 창이 열림
+  - 창은 한 번에 하나, 닫기 버튼이나 Esc로 닫음 (포커스는 그 창을 연 앱으로 돌아감)
+  - 창 틀은 앱 종류에 따라 Windows 앱, 웹 브라우저, 태블릿 세 가지
+  - 마우스가 있는 넓은 화면에서는 제목 줄을 잡고 창을 옮길 수 있음
+  - 주소 뒤에 `#<프로젝트 id>`를 붙이면 그 창이 열린 채로 시작 (예: `https://saegim.life/#career`)
+  - 스크립트가 꺼져 있으면 창 열한 개가 차례로 놓임
+- 프로젝트 열한 개: CodeMetro, BlogAutoMate, Booffice, 로뎀 POS, career, 암송왕 퀴즈, 출석 관리, 모든성도, SaintsMap, Shofar, 살림
 - 블로그, 노션(이력서, 포트폴리오 상세), GitHub 연결
 - 콩차장 챗봇(`index.html` 오른쪽 아래): career 서버의 `POST /api/portfolio/chat`이 개인 프로젝트 자료(`server/app/portfolio.md`)만 보고 답함. 프로젝트 내용을 고치면 그 자료도 함께 고치기
 - 문의하기(`contact.html`): career 서버의 문의 API로 보내 운영자 화면 「받은 문의」에 쌓임
@@ -42,7 +47,8 @@
 ## 프로젝트 추가
 
 - `index.html`의 `<section class="stage">`에서 `<article>` 하나 복사해 id, 색(`--tint`), 창 틀, 내용 수정
-- 맨 아래 `.dock`에 같은 id를 가리키는 링크 추가 (로고가 없으면 표식 모음에 선 아이콘 추가)
+- `<nav class="apps">`에 같은 id를 가리키는 링크 추가 (로고가 없으면 표식 모음에 앱 아이콘 `<symbol id="p-...">` 추가)
+- 창 닫기 버튼은 스크립트가 넣으므로 따로 쓰지 않음
 - 설명과 수치는 노션 포트폴리오나 저장소에서 확인된 것만
 - 문의 대상(`contact.html`의 `<select>`)을 늘리면 career 서버 `ContactIn.topic` 허용 값도 함께 추가 (gyeomii/career.saegim.life)
 
